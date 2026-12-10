@@ -57,6 +57,7 @@ def test_add_todo(driver, unique_title):
     item = add_todo(driver, unique_title)
     assert item.find_element(By.CLASS_NAME, "title").text == unique_title
     assert driver.find_element(By.ID, "new-todo").get_attribute("value") == ""
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", item)
     save_screenshot(driver, "todo_added")
 
 

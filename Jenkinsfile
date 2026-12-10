@@ -55,9 +55,11 @@ pipeline {
     stages {
         stage('Code Linting') {
             steps {
-                // Fetch the source code from GitHub
-                checkout scm
                 script {
+                    // Fetch the source code from GitHub and remember the commit for the build info
+                    def scmVars = checkout scm
+                    env.GIT_COMMIT = scmVars.GIT_COMMIT
+                    echo "Building commit ${env.GIT_COMMIT}"
                     docker.image(env.NODE_IMAGE).inside('-e HOME=/tmp -e npm_config_cache=/tmp/.npm') {
                         sh 'npm ci --no-audit --no-fund'
                         sh 'mkdir -p reports'
