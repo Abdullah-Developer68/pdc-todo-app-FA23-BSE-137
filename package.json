@@ -1,0 +1,29 @@
+{
+  "name": "pdc-todo-app",
+  "version": "1.0.0",
+  "description": "Todo list web app (Node.js, Express, PostgreSQL) used for the CSC336 Jenkins CI/CD assignment",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "lint:report": "eslint . --format checkstyle --output-file reports/eslint-checkstyle.xml",
+    "test": "node --test --test-reporter=spec test/",
+    "build": "node scripts/build.js"
+  },
+  "author": "Abdullah (FA23-BSE-137)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-formatter-checkstyle": "9.0.1",
+    "globals": "17.15.0"
+  }
+}

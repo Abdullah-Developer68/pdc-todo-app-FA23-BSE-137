@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDC Todo App | Abdullah | FA23-BSE-137</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1 id="page-heading">PDC Todo App</h1>
+      <p class="student">
+        <span id="student-name">Abdullah</span> &middot;
+        <span id="roll-number">FA23-BSE-137</span> &middot;
+        CSC336 Parallel and Distributed Computing (DevOps)
+      </p>
+    </header>
+
+    <form id="todo-form" autocomplete="off">
+      <input id="new-todo" type="text" maxlength="200" placeholder="What needs to be done?">
+      <button id="add-btn" type="submit">Add</button>
+    </form>
+    <p id="form-error" class="error" hidden></p>
+
+    <ul id="todo-list"></ul>
+    <p id="empty-msg" class="muted" hidden>No todos yet. Add one above.</p>
+
+    <footer>
+      <span id="todo-count">0 items left</span>
+      <span id="db-status" class="status">Checking database...</span>
+    </footer>
+    <p id="build-info" class="muted small"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

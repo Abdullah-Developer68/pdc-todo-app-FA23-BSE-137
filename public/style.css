@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 40px 16px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3a5f, #2f6690); color: #1f2933;
+}
+.card {
+  max-width: 640px; margin: 0 auto; background: #fff; border-radius: 12px;
+  padding: 28px 32px; box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+}
+h1 { margin: 0; font-size: 30px; color: #1e3a5f; }
+.student { margin: 6px 0 22px; color: #52606d; font-size: 14px; }
+#todo-form { display: flex; gap: 10px; }
+#new-todo {
+  flex: 1; padding: 11px 14px; font-size: 16px; border: 1px solid #cbd2d9; border-radius: 8px;
+}
+#new-todo:focus { outline: 2px solid #2f6690; border-color: transparent; }
+button { cursor: pointer; border: 0; border-radius: 8px; font-size: 15px; }
+#add-btn { padding: 0 22px; background: #2f6690; color: #fff; }
+#add-btn:hover { background: #1e3a5f; }
+.error { color: #c0392b; margin: 8px 0 0; font-size: 14px; }
+#todo-list { list-style: none; margin: 20px 0 0; padding: 0; }
+#todo-list li {
+  display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #e4e7eb;
+}
+#todo-list li .title { flex: 1; font-size: 16px; word-break: break-word; }
+#todo-list li.done .title { text-decoration: line-through; color: #9aa5b1; }
+#todo-list li input { width: 18px; height: 18px; }
+.delete { background: transparent; color: #c0392b; padding: 4px 8px; }
+.delete:hover { background: #fdecea; }
+footer {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 18px;
+  font-size: 14px; color: #52606d;
+}
+.status { padding: 3px 10px; border-radius: 12px; background: #e4e7eb; }
+.status.ok { background: #e3f9e5; color: #207227; }
+.status.down { background: #fdecea; color: #c0392b; }
+.muted { color: #7b8794; }
+.small { font-size: 12px; margin: 14px 0 0; }

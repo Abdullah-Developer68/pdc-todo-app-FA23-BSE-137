@@ -1,0 +1,7 @@
+node_modules
+.git
+reports
+test-reports
+selenium-tests
+test
+*.md
