@@ -152,8 +152,8 @@ pipeline {
                     // A failed test marks the build FAILURE, but the email stage still runs
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
                         testImage.inside("--network ${env.APP_NETWORK} --shm-size=1g " +
-                                         "-e APP_URL=http://${env.APP_CONTAINER}:3000 -e REPORTS_DIR=test-reports") {
-                            sh 'pytest /tests -c /tests/pytest.ini --rootdir=/tests --junitxml=test-reports/report.xml'
+                                         "-e APP_URL=http://${env.APP_CONTAINER}:3000 -e REPORTS_DIR=${env.WORKSPACE}/test-reports") {
+                            sh 'cd /tests && pytest --junitxml="$REPORTS_DIR/report.xml"'
                         }
                     }
                 }

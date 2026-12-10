@@ -5,6 +5,7 @@ The tests drive a real Chromium browser against the deployed app
 they create is written to PostgreSQL through the app's REST API, so the
 reload checks prove that the data really comes back from the database.
 """
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -16,7 +17,8 @@ ROLL_NUMBER = "FA23-BSE-137"
 
 
 def wait(driver, seconds=10):
-    return WebDriverWait(driver, seconds)
+    # The list is re-drawn after every change, so old element references can go stale
+    return WebDriverWait(driver, seconds, ignored_exceptions=[StaleElementReferenceException])
 
 
 def add_todo(driver, title):
@@ -26,6 +28,11 @@ def add_todo(driver, title):
     driver.find_element(By.ID, "add-btn").click()
     xpath = f"//ul[@id='todo-list']/li[span[@class='title' and text()='{title}']]"
     return wait(driver).until(EC.presence_of_element_located((By.XPATH, xpath)))
+
+
+def is_done(driver, title):
+    items = find_todo(driver, title)
+    return bool(items) and "done" in items[0].get_attribute("class").split()
 
 
 def find_todo(driver, title):
@@ -62,13 +69,11 @@ def test_todo_is_saved_in_database(driver, unique_title):
 def test_mark_todo_as_done(driver, unique_title):
     item = add_todo(driver, unique_title)
     item.find_element(By.CLASS_NAME, "toggle").click()
-    wait(driver).until(lambda d: "done" in find_todo(d, unique_title)[0].get_attribute("class"))
+    wait(driver).until(lambda d: is_done(d, unique_title))
 
-    driver.refresh()
-    wait(driver).until(lambda d: len(find_todo(d, unique_title)) == 1)
-    item = find_todo(driver, unique_title)[0]
-    assert "done" in item.get_attribute("class")
-    assert item.find_element(By.CLASS_NAME, "toggle").is_selected()
+    driver.refresh()  # the done flag must come back from the database
+    wait(driver).until(lambda d: is_done(d, unique_title))
+    assert find_todo(driver, unique_title)[0].find_element(By.CLASS_NAME, "toggle").is_selected()
 
 
 def test_delete_todo(driver, unique_title):
