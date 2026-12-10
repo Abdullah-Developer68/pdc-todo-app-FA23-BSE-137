@@ -8,7 +8,7 @@
     "start": "node src/server.js",
     "lint": "eslint .",
     "lint:report": "eslint . --format checkstyle --output-file reports/eslint-checkstyle.xml",
-    "test": "node --test --test-reporter=spec test/",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\"",
     "build": "node scripts/build.js"
   },
   "author": "Abdullah (FA23-BSE-137)",
